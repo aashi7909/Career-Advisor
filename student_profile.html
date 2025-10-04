@@ -209,7 +209,7 @@
         }
 
         function displayStudentSummary() {
-            document.getElementById('welcomeTitle').textContent = Welcome, ${studentData.firstName}!;
+            document.getElementById('welcomeTitle').textContent = `Welcome, ${studentData.firstName}!`;
             
             const detailsContainer = document.getElementById('studentDetails');
             detailsContainer.innerHTML = `
@@ -436,7 +436,7 @@
 
         function getEligibilityText(studentMarks, cutoff) {
             if (studentMarks >= cutoff + 5) return '✅ Highly Eligible';
-            if (studentMarks >= cutoff - 2) return '⚠ Borderline';
+            if (studentMarks >= cutoff - 2) return '⚠️ Borderline';
             return '❌ Below Cutoff';
         }
 
