@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CARRIER ADVISOR - Login</title>
     <link rel="stylesheet" href="login.css">
+    <script type="module" src="loginAuth.js"></script>
 </head>
 <body>
     <div class="animated-bg"></div>
@@ -56,93 +57,54 @@
         <div class="right-section">
             <h1 class="login-title">Login</h1>
             
-            <div class="form-group">
-                <label class="form-label">USERNAME/MOBILE</label>
-                <div class="input-container">
-                    <input type="text" class="form-input" placeholder="Enter username or mobile">
-                    <span class="input-icon">✉</span>
+            <!-- Message display area -->
+            <div id="signInMessage" class="message"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">USERNAME/MOBILE</label>
+                    <div class="input-container">
+                        <input type="email" class="form-input" placeholder="Email or mobile" id="email" required>
+                        <span class="input-icon">✉</span>
+                    </div>
                 </div>
-            </div>
 
-            <div class="form-group">
-                <label class="form-label">PASSWORD</label>
-                <div class="input-container">
-                    <input type="password" class="form-input" placeholder="Enter your password">
-                    <span class="input-icon">👁</span>
+                <div class="form-group">
+                    <label class="form-label">PASSWORD</label>
+                    <div class="input-container">
+                        <input type="password" class="form-input" placeholder="Enter your password" id="password" required>
+                        <span class="input-icon password-toggle">👁</span>
+                    </div>
                 </div>
-            </div>
 
-            <div class="forgot-password">
-                <a href="#">Forgot Password?</a>
-            </div>
+                <div class="forgot-password">
+                    <a href="#">Forgot Password?</a>
+                </div>
 
-            <button class="login-btn">Log In</button>
+                <button class="login-btn" type="submit">Log In</button>
+            </form>
 
             <div class="divider">
                 <span>Or Continue With</span>
             </div>
 
             <div class="social-buttons">
-                <button class="social-btn">
+                <button class="social-btn google-signin" type="button" title="Sign in with Google">
                     <div class="google-icon"></div>
                 </button>
-                <button class="social-btn">
+                <button class="social-btn facebook-signin" type="button" title="Sign in with Facebook">
                     <div class="facebook-icon"></div>
                 </button>
-                <button class="social-btn">
-                    <div class="apple-icon"></div>
+                <button class="social-btn mobile-signin" type="button" title="Sign in with Mobile OTP">
+                    <div class="mobile-icon">📱</div>
                 </button>
             </div>
 
             <div class="signup-text">
-                Don't have an account? <a href="#">Sign Up here</a>
+                Don't have an account? <a href="signup.html">Sign Up here</a>
             </div>
         </div>
     </div>
 
-    <script>
-        // Add interactive functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const passwordInput = document.querySelector('input[type="password"]');
-            const eyeIcon = passwordInput.nextElementSibling;
-            
-            eyeIcon.addEventListener('click', function() {
-                if (passwordInput.type === 'password') {
-                    passwordInput.type = 'text';
-                    eyeIcon.textContent = '🙈';
-                } else {
-                    passwordInput.type = 'password';
-                    eyeIcon.textContent = '👁';
-                }
-            });
-
-            // Form validation
-            const loginBtn = document.querySelector('.login-btn');
-            const inputs = document.querySelectorAll('.form-input');
-            
-            loginBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                let isValid = true;
-                
-                inputs.forEach(input => {
-                    if (!input.value.trim()) {
-                        input.style.borderColor = '#ff6b6b';
-                        isValid = false;
-                    } else {
-                        input.style.borderColor = '#e1e8ed';
-                    }
-                });
-                
-                if (isValid) {
-                    alert('Login functionality would be implemented here!');
-                }
-            });
-
-            // Close button functionality
-            document.querySelector('.close-btn').addEventListener('click', function() {
-                alert('Close functionality would be implemented here!');
-            });
-        });
-    </script>
 </body>
 </html>
